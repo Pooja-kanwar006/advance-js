@@ -3,6 +3,7 @@ console.log("globle", this);
 function abcd() {
   console.log("inside fucction", this);
 }
+
 abcd();
 (() => {
   console.log("array globle fun", this);
@@ -31,11 +32,28 @@ obj3.fav();
 let obj4 = {
   name: "po",
   class: "grad",
-    function  () {
-    () => {
-      const a = this;
+    fav:function  () {
+    let p =() => {
+      console.log(this.name);
     };
-    console.log(a);
+    p();
   },
 };
 obj4.fav();
+
+// call
+
+
+obj={name:"har"}
+function cocaine(){
+console.log("this using call",this)
+}
+cocaine.call(obj);
+
+// bind
+let sap={"1":1,"2":2}
+function gk(a,b){
+console.log(this,a+b);
+}
+let fnc = gk.bind(sap,3,4);
+fnc()
